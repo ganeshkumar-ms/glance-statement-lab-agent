@@ -210,11 +210,7 @@ function GuardrailAlertCard({ data, guardrails }) {
   );
 }
 
-export default function GlanceResultCard({ data, guardrails: propGuardrails, onFollowUp }) {
-  if (data?.rejected || data?.rejection_details || guardrails?.status === 'BLOCKED') {
-    return <GuardrailAlertCard data={data} guardrails={guardrails} />
-  }
-
+function _InnerGlanceResultCard({ data, guardrails: propGuardrails, onFollowUp }) {
   const [activeView, setActiveView] = useState('visuals') // 'visuals' | 'six_outputs' | 'watchouts'
   const [hoveredSlice, setHoveredSlice] = useState(null)
 
@@ -808,4 +804,12 @@ export default function GlanceResultCard({ data, guardrails: propGuardrails, onF
       )}
     </div>
   )
+}
+
+export default function GlanceResultCard(props) {
+  const g = props?.guardrails || props?.data?.guardrails;
+  if (props?.data?.rejected || props?.data?.rejection_details || g?.status === 'BLOCKED') {
+    return <GuardrailAlertCard data={props?.data} guardrails={g} />;
+  }
+  return <_InnerGlanceResultCard {...props} />;
 }
