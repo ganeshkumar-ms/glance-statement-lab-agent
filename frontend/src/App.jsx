@@ -611,7 +611,6 @@ export default function App() {
                   ref={homeFileInputRef}
                   className="fileInput"
                   type="file"
-                  accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.json,.xml,.txt,.md"
                   onChange={e => {
                     if (e.target.files && e.target.files[0]) {
                       setSelectedFile(e.target.files[0])
@@ -685,6 +684,15 @@ export default function App() {
                       <p>{getPreview(session.messages)}</p>
                     </button>
                   ))
+                )}
+                {sessions.length > 3 && (
+                  <button
+                    type="button"
+                    className="seeMoreOnly"
+                    onClick={() => { setSidebarOpen(window.innerWidth <= 768); setView('chat'); }}
+                  >
+                    SEE MORE <span>+</span>
+                  </button>
                 )}
               </div>
             </div>
@@ -864,7 +872,6 @@ export default function App() {
                       ref={fileInputRef}
                       className="fileInput"
                       type="file"
-                      accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.json,.xml,.txt,.md"
                       onChange={e => {
                         if (e.target.files && e.target.files[0]) {
                           setSelectedFile(e.target.files[0])
