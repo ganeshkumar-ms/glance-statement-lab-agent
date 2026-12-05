@@ -502,12 +502,13 @@ export default function App() {
         let newTitle = existing?.title || initialTitle || title
 
         if (!existing?.titleLocked) {
-          const firstUser = finalMessages.find(m => m.role === 'user' && !isGreeting(m.content))
-          const firstFile = finalMessages.find(m => m.file?.name)
-          const firstAnalysis = finalMessages.find(m => m.role === 'ai' && m.data?.type === 'statement_analysis')
+          const rev = [...finalMessages].reverse()
+          const lastUser = rev.find(m => m.role === 'user' && !isGreeting(m.content))
+          const lastFile = rev.find(m => m.file?.name)
+          const lastAi = rev.find(m => m.role === 'ai')
 
-          if (firstUser || firstFile || firstAnalysis) {
-            newTitle = deriveSmartTitle(firstUser?.content, firstFile?.file?.name, firstAnalysis?.data)
+          if (lastUser || lastFile || lastAi) {
+            newTitle = deriveSmartTitle(lastUser?.content, lastFile?.file?.name, lastAi?.data)
           } else {
             newTitle = 'New conversation'
           }
