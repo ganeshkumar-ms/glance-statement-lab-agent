@@ -305,7 +305,7 @@ def _detect_is_financial(text: str) -> bool:
     return currency_hits >= 4
 
 
-def _enrich_real_metrics_and_traceability(parsed: dict, source_text: str, file_name: str, doc_meta: dict = None) -> dict:
+def _enrich_real_metrics_and_traceability(parsed: dict, source_text: str, file_name: str, doc_meta: dict | None = None) -> dict:
     meta = doc_meta or {}
     clean = (source_text or '').strip()
     words = meta.get('words') or (len(clean.split()) if clean else 0)
@@ -366,7 +366,7 @@ def _enrich_real_metrics_and_traceability(parsed: dict, source_text: str, file_n
     return parsed
 
 
-def rule_based_statement_fallback(content: str, file_name: str = '', doc_meta: dict = None) -> dict:
+def rule_based_statement_fallback(content: str, file_name: str = '', doc_meta: dict | None = None) -> dict:
     clean = (content or '').strip()
     is_fin = _detect_is_financial(clean)
     pages = (doc_meta or {}).get('pages', 1)
@@ -436,7 +436,7 @@ def rule_based_statement_fallback(content: str, file_name: str = '', doc_meta: d
     return _enrich_real_metrics_and_traceability(base, clean, file_name, doc_meta)
 
 
-def analyze_statement(content: str, file_name: str = '', conversation_history: list = None, doc_meta: dict = None) -> dict:
+def analyze_statement(content: str, file_name: str = '', conversation_history: list | None = None, doc_meta: dict | None = None) -> dict:
     clean = (content or '').strip()
 
     if not file_name and (not conversation_history or len(conversation_history) == 0):
