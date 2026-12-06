@@ -466,7 +466,7 @@ def analyze_statement(content: str, file_name: str = '', conversation_history: l
         }
     safe_text = sanitized_res['text']
     if not file_name:
-        from .enterprise_security import classify_user_intent, build_anti_repeat_note
+        from .enterprise_security import classify_user_intent, build_anti_repeat_note, build_domain_scope_instruction
         has_hist_doc = any(len(str(m.get('content', ''))) > 120 for m in (conversation_history or []))
         intent_res = classify_user_intent(
             safe_text,
@@ -483,6 +483,8 @@ def analyze_statement(content: str, file_name: str = '', conversation_history: l
             }
         if intent_res.get('corrections'):
             safe_text = f"{safe_text}\n(Interpreted request: {intent_res['normalized_text']})"
+        if intent_res['intent'] == 'qa':
+            safe_text = f"{safe_text}{build_domain_scope_instruction('glance')}"
         anti_repeat = build_anti_repeat_note(conversation_history)
         if anti_repeat:
             safe_text = f"{safe_text}{anti_repeat}"
