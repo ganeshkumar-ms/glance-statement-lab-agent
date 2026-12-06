@@ -551,11 +551,13 @@ def analyze_statement(content: str, file_name: str = '', conversation_history: l
                         parsed = _enrich_real_metrics_and_traceability(parsed, safe_text, file_name, doc_meta)
                     trace_code = f"GLN-{datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
                     parsed['trace_id'] = trace_code
-                    parsed['guardrails'] = {
+                    parsed['guardrails'] = sanitized_res.get("guardrails") or {
                         "status": "REDACTED" if sanitized_res.get("pii_detected") else "PASSED",
                         "pci_dss_sanitized": True,
-                        "redacted_count": sanitized_res.get("guardrails", {}).get("redacted_count", 0),
-                        "redacted_types": sanitized_res.get("guardrails", {}).get("redacted_types", []),
+                        "redacted_count": 0,
+                        "redacted_types": [],
+                        "risk_flags": [],
+                        "human_review_required": False,
                     }
                     return parsed
             except Exception as e:
@@ -573,5 +575,5 @@ def analyze_statement(content: str, file_name: str = '', conversation_history: l
     trace_code = f"GLN-{datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
     if isinstance(res, dict):
         res['trace_id'] = trace_code
-        res['guardrails'] = {"status": "PASSED", "pci_dss_sanitized": True}
+        res['guardrails'] = sanitized_res.get("guardrails") or {"status": "PASSED", "pci_dss_sanitized": True, "risk_flags": [], "human_review_required": False}
     return res
