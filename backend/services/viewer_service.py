@@ -25,13 +25,13 @@ def render_html(file_path: Path, display_name: str) -> str:
 <title>{html.escape(display_name)} - GLANCE Viewer</title>
 <style>
   :root {{
-    --bg: #11100b;
-    --panel: #211e16;
+    --bg: #04182b;
+    --panel: #08243d;
     --line: rgba(239, 231, 209, 0.22);
-    --text: #fdfaf0;
-    --muted: #b4ab94;
-    --a1: #efe7d1;
-    --a2: #887d61;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --a1: #e2e8f0;
+    --a2: #94a3b8;
   }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; }}
   *::-webkit-scrollbar {{ display: none; }}
@@ -74,7 +74,7 @@ def render_html(file_path: Path, display_name: str) -> str:
   pre {{
     font-family: 'JetBrains Mono', 'Fira Code', monospace;
     font-size: 13px;
-    color: #efe7d1;
+    color: #e2e8f0;
     white-space: pre-wrap;
     word-break: break-word;
   }}
