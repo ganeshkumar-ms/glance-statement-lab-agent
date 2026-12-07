@@ -8,6 +8,7 @@ import re
 import time
 from pathlib import Path
 import boto3
+from botocore.config import Config
 from . import guardrail_service
 
 try:
@@ -87,6 +88,7 @@ def get_bedrock_client():
     return boto3.client(
         'bedrock-runtime',
         region_name=os.getenv('AWS_DEFAULT_REGION') or os.getenv('AWS_REGION') or 'us-east-1',
+        config=Config(read_timeout=16, connect_timeout=4, retries={'max_attempts': 0}),
     )
 
 
@@ -529,8 +531,8 @@ def analyze_statement(content: str, file_name: str = '', conversation_history: l
             sanitized_messages[-1] = {'role': 'user', 'content': [{'text': prompt_text}]}
 
         start_time = time.time()
-        for model in (MODEL_ID, FALLBACK_MODEL_ID):
-            if time.time() - start_time > 22:
+        for idx, model in enumerate((MODEL_ID, FALLBACK_MODEL_ID)):
+            if idx > 0 and time.time() - start_time >= 12:
                 break
             try:
                 response = client.converse(

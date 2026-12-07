@@ -91,8 +91,9 @@ def _extract_pdf_with_bedrock(content_bytes: bytes) -> str:
         return ''
     try:
         import boto3, os
+        from botocore.config import Config
         region = os.getenv('AWS_DEFAULT_REGION') or os.getenv('AWS_REGION') or 'us-east-1'
-        br = boto3.client('bedrock-runtime', region_name=region)
+        br = boto3.client('bedrock-runtime', region_name=region, config=Config(read_timeout=16, connect_timeout=4, retries={'max_attempts': 0}))
         res = br.converse(
             modelId='us.amazon.nova-pro-v1:0',
             messages=[{
