@@ -64,7 +64,8 @@ function FileIcon({ size = 14 }) {
 
 function buildDonutSlices(items, labelKey, pctKey, amountKey) {
   const list = items || []
-  const totalShare = list.reduce((sum, item) => sum + (toPercent(item?.[pctKey]) || 20), 0) || 100
+  const defaultShare = Math.round(100 / Math.max(1, list.length))
+  const totalShare = list.reduce((sum, item) => sum + (toPercent(item?.[pctKey]) || defaultShare), 0) || 100
   let cumulativeAngle = 0
   return list.map((item, idx) => {
     const pct = toPercent(item?.[pctKey]) || Math.round(100 / Math.max(1, list.length))
