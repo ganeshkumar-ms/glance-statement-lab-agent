@@ -449,7 +449,7 @@ def analyze_statement(content: str, file_name: str = '', conversation_history: l
                     'message': random.choice(pool),
                 }
 
-    sanitized_res = guardrail_service.sanitize_input(clean)
+    sanitized_res = guardrail_service.sanitize_input(clean, is_document=bool(file_name))
     if sanitized_res.get('blocked'):
         trace_code = f"GLN-{datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
         return {
