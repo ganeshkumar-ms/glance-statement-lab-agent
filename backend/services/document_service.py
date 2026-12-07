@@ -104,7 +104,7 @@ def _extract_pdf_with_bedrock(content_bytes: bytes) -> str:
             }],
             inferenceConfig={'maxTokens': 6000, 'temperature': 0.0}
         )
-        return res['output']['message']['content'][0]['text'].strip()
+        return re.sub(r'</?\s*untrusted_document_data\b[^>]*>', '', res['output']['message']['content'][0]['text'], flags=re.I).strip()
     except Exception:
         return ''
 
