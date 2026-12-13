@@ -1,3 +1,4 @@
+import { ResultErrorBoundary } from './ErrorBoundary.jsx'
 import { useState } from 'react'
 
 function toText(val, fallback = '') {
@@ -846,10 +847,18 @@ function _InnerGlanceResultCard({ data, guardrails: propGuardrails, onFollowUp }
   )
 }
 
-export default function GlanceResultCard(props) {
+function _SafeWrapped_GlanceResultCard(props) {
   const g = props?.guardrails || props?.data?.guardrails || props?.data?.guardrail_details?.guardrails;
   if (props?.data?.rejected || props?.data?.rejection_details || props?.data?.guardrail_status === 'BLOCKED' || props?.data?.guardrail_details?.blocked || g?.status === 'BLOCKED') {
     return <GuardrailAlertCard data={props?.data} guardrails={g} />;
   }
   return <_InnerGlanceResultCard {...props} />;
+}
+
+export default function GlanceResultCard(props) {
+  return (
+    <ResultErrorBoundary data={props?.data || props?.result}>
+      <_SafeWrapped_GlanceResultCard {...props} />
+    </ResultErrorBoundary>
+  )
 }
