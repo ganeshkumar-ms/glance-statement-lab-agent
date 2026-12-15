@@ -92,8 +92,8 @@ def get_bedrock_client():
     )
 
 
-MODEL_ID = 'us.amazon.nova-lite-v1:0'
-FALLBACK_MODEL_ID = 'us.amazon.nova-pro-v1:0'
+MODEL_ID = 'us.amazon.nova-pro-v1:0'
+FALLBACK_MODEL_ID = 'us.amazon.nova-lite-v1:0'
 
 GLANCE_SYSTEM_PROMPT = """You are GLANCE, an Enterprise Document & Statement Visual Intelligence Engine ("Understand the document first. Visualize only what the evidence supports.").
 
